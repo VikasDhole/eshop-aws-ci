@@ -50,4 +50,5 @@ jobs:
               -e ASPNETCORE_ENVIRONMENT=Development \
               -e ASPNETCORE_HTTP_PORTS=8080 \
               -e UseOnlyInMemoryDatabase=true \
+              -e CatalogBaseUrl= \
               ${{ steps.login-ecr.outputs.registry }}/${{ secrets.ECR_REPOSITORY }}:latest
