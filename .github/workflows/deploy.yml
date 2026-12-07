@@ -51,4 +51,8 @@ jobs:
               -e ASPNETCORE_HTTP_PORTS=8080 \
               -e UseOnlyInMemoryDatabase=true \
               -e CatalogBaseUrl= \
+              --log-driver=awslogs \
+              --log-opt awslogs-region=${{ secrets.AWS_REGION }} \
+              --log-opt awslogs-group=/eshop/web \
+              --log-opt awslogs-create-group=true \
               ${{ steps.login-ecr.outputs.registry }}/${{ secrets.ECR_REPOSITORY }}:latest
